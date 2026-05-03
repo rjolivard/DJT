@@ -1,0 +1,282 @@
+import Image from 'next/image'
+
+export default function Home() {
+  return (
+    <main className="bg-white text-gray-900 min-h-screen">
+
+      {/* Header */}
+      <header className="bg-black text-white sticky top-0 z-50 shadow-lg">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+          <div className="flex items-center gap-4">
+            <Image
+              src="/logo.png"
+              alt="DJT Logo"
+              width={60}
+              height={60}
+              className="rounded-xl"
+            />
+
+            <div>
+              <h1 className="text-2xl font-bold">DJT&apos;s Quality Homes</h1>
+              <p className="text-sm text-gray-300">Fox Cities Area, Wisconsin</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex gap-6 font-medium">
+            <a href="#services" className="hover:text-sky-400">Services</a>
+            <a href="#gallery" className="hover:text-sky-400">Gallery</a>
+            <a href="#about" className="hover:text-sky-400">About</a>
+            <a href="#reviews" className="hover:text-sky-400">Reviews</a>
+            <a href="#contact" className="hover:text-sky-400">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-gradient-to-r from-black via-gray-900 to-sky-900 text-white py-24">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+          <div>
+            <p className="uppercase tracking-widest text-sky-400 mb-4 font-semibold">
+              Family-Owned Remodeling Company
+            </p>
+
+            <h2 className="text-5xl font-bold leading-tight mb-6">
+              Quality Craftsmanship You Can Trust
+            </h2>
+
+            <p className="text-lg text-gray-300 mb-8 leading-relaxed">
+              Full interior and exterior remodeling, finished basements,
+              kitchens, bathrooms, and custom home improvements.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="#contact"
+                className="bg-sky-500 hover:bg-sky-400 transition px-6 py-3 rounded-2xl font-semibold"
+              >
+                Request a Free Quote
+              </a>
+
+              <a
+                href="#gallery"
+                className="border border-white hover:bg-white hover:text-black transition px-6 py-3 rounded-2xl font-semibold"
+              >
+                View Projects
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-gray-800 rounded-2xl h-48 flex items-center justify-center text-gray-400">
+              Kitchen Remodel
+            </div>
+
+            <div className="bg-gray-800 rounded-2xl h-48 flex items-center justify-center text-gray-400">
+              Basement Finish
+            </div>
+
+            <div className="bg-gray-800 rounded-2xl h-48 flex items-center justify-center text-gray-400">
+              Bathroom Remodel
+            </div>
+
+            <div className="bg-gray-800 rounded-2xl h-48 flex items-center justify-center text-gray-400">
+              Exterior Remodel
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6">
+
+          <div className="text-center mb-14">
+            <h3 className="text-4xl font-bold mb-4">Our Services</h3>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Dependable workmanship and quality craftsmanship for every project.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            {[
+              'Kitchen Remodels',
+              'Bathroom Renovations',
+              'Finished Basements',
+              'Interior & Exterior Remodeling'
+            ].map((service) => (
+              <div
+                key={service}
+                className="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl transition"
+              >
+                <h4 className="font-bold text-xl mb-3">{service}</h4>
+                <p className="text-gray-600">
+                  Professional service with attention to detail.
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+
+          <div className="text-center mb-14">
+            <h3 className="text-4xl font-bold mb-4">Before & After Gallery</h3>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+
+            <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-200">
+              <div className="grid grid-cols-2">
+                <Image src="/kitchen-before.jpg" alt="Before" width={400} height={300} />
+                <Image src="/kitchen-after.jpg" alt="After" width={400} height={300} />
+              </div>
+
+              <div className="p-6">
+                <h4 className="font-bold text-xl">Kitchen Remodel</h4>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-200">
+              <div className="grid grid-cols-2">
+                <Image src="/basement-before.jpg" alt="Before" width={400} height={300} />
+                <Image src="/basement-after.jpg" alt="After" width={400} height={300} />
+              </div>
+
+              <div className="p-6">
+                <h4 className="font-bold text-xl">Finished Basement</h4>
+              </div>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-200">
+              <div className="grid grid-cols-2">
+                <Image src="/bathroom-before.jpg" alt="Before" width={400} height={300} />
+                <Image src="/bathroom-after.jpg" alt="After" width={400} height={300} />
+              </div>
+
+              <div className="p-6">
+                <h4 className="font-bold text-xl">Bathroom Remodel</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="py-24 bg-black text-white">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+          <Image
+            src="/family-photo.jpg"
+            alt="Family"
+            width={600}
+            height={500}
+            className="rounded-3xl"
+          />
+
+          <div>
+            <p className="uppercase tracking-widest text-sky-400 mb-4 font-semibold">
+              About Us
+            </p>
+
+            <h3 className="text-4xl font-bold mb-6">
+              Family-Owned. Built on Trust.
+            </h3>
+
+            <p className="text-gray-300 leading-relaxed mb-6">
+              DJT's Quality Homes proudly serves the Fox Cities area with dependable remodeling services and quality craftsmanship.
+            </p>
+
+            <p className="text-gray-300 leading-relaxed">
+              We treat every home like it's our own.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section id="reviews" className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+
+          <h3 className="text-4xl font-bold mb-14">Customer Reviews</h3>
+
+          <div className="grid md:grid-cols-3 gap-8">
+
+            {[
+              'Professional and reliable craftsmanship.',
+              'Amazing communication and quality.',
+              'Highly recommend DJT’s Quality Homes.'
+            ].map((review, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-3xl p-8 shadow-lg"
+              >
+                <div className="text-sky-500 text-3xl mb-4">★★★★★</div>
+                <p className="text-gray-700">{review}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-24 bg-gradient-to-r from-sky-900 to-black text-white">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+
+          <div>
+            <h3 className="text-4xl font-bold mb-6">
+              Request a Free Quote
+            </h3>
+
+            <div className="space-y-4 text-lg">
+              <p>📞 920-714-6095</p>
+              <p>✉️ junior@djtsqualityhomes.com</p>
+              <p>📍 Fox Cities Area, Wisconsin</p>
+            </div>
+          </div>
+
+          <div className="bg-white text-gray-900 rounded-3xl p-8 shadow-2xl">
+            <form className="space-y-5">
+
+              <input
+                type="text"
+                placeholder="Full Name"
+                className="w-full border border-gray-300 rounded-2xl px-4 py-3"
+              />
+
+              <input
+                type="email"
+                placeholder="Email Address"
+                className="w-full border border-gray-300 rounded-2xl px-4 py-3"
+              />
+
+              <textarea
+                rows={5}
+                placeholder="Tell us about your project"
+                className="w-full border border-gray-300 rounded-2xl px-4 py-3"
+              />
+
+              <button
+                type="submit"
+                className="w-full bg-black text-white py-4 rounded-2xl font-semibold hover:bg-sky-700 transition"
+              >
+                Submit Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-gray-400 py-8 text-center text-sm">
+        <p>© 2026 DJT&apos;s Quality Homes</p>
+      </footer>
+
+    </main>
+  )
+}
